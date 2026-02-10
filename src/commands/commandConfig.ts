@@ -13,7 +13,7 @@ import { checkCommand } from './abstract/createCommand';
 export default checkCommand({
   id: COMMAND_CONFIG,
 
-  async handleCommand() {
+  async handleCommand(this: any) {
     const workspaceFolders = getWorkspaceFolders();
     if (!workspaceFolders) {
       const result = await showConfirmMessage(
@@ -54,8 +54,14 @@ export default checkCommand({
       return;
     }
 
+    // 获取 context（从 Command 实例中）
+    const context = this.context;
+
+    // 调试信息
+    console.log('[SFTP] commandConfig - context available:', !!context);
+
     if (workspaceFolders.length === 1) {
-      newConfig(workspaceFolders[0].uri.fsPath);
+      newConfig(workspaceFolders[0].uri.fsPath, context);
       return;
     }
 
@@ -74,7 +80,7 @@ export default checkCommand({
           return;
         }
 
-        newConfig(item.value);
+        newConfig(item.value, context);
       });
   },
 });

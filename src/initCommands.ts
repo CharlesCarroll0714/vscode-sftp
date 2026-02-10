@@ -72,6 +72,7 @@ async function loadCommands(requireContext, nameRegex, commandCreator, context: 
       // tslint:disable-next-line variable-name
       const Cmd = commandCreator(commandOption);
       const cmdInstance: Command = new Cmd();
+      cmdInstance.context = context; // 注入 ExtensionContext
       logger.debug(`register command "${commandOption.name}" from "${fileName}"`);
       registerCommand(context, commandOption.id, cmdInstance.run, cmdInstance);
     } catch (error) {
